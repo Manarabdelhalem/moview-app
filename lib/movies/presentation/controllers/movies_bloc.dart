@@ -1,36 +1,85 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/utils/enums.dart';
-import 'package:movie_app/movies/data/data_sources/movie_remote_data_source.dart';
-import 'package:movie_app/movies/data/repositories/movie_repository.dart';
-import 'package:movie_app/movies/domain/repositories/base_movie_repo.dart';
 import 'package:movie_app/movies/domain/usecases/get_now_playing_usecase.dart';
+import 'package:movie_app/movies/domain/usecases/get_popular_movies_usecase.dart';
+import 'package:movie_app/movies/domain/usecases/get_top_rated_use_case.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_event.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_state.dart';
 
 class MoviesBloc extends Bloc<MovieEvent, MoviesState> {
-  MoviesBloc() : super(MoviesState()) {
-    on<GetNowPlayingEvent>((event, emit) async {
-      BaseRemoteDataSource baseMoviesRemoteDataSource = MovieRemoteDataSource();
-      BaseMovieRepo baseMoviesRepo = MovieRepository(
-        baseMoviesRemoteDataSource,
-      );
-      final result = await GetNowPlayingUsecase(baseMoviesRepo).excute();
+  final GetNowPlayingUsecase getNowPlayingUseCase;
+  final GetPopularMoviesUsecase getPopularMoviesUsecase;
+  final GetTopRatedUseCase getTopRatedMoviesUsecase;
+  MoviesBloc(this.getNowPlayingUseCase,this.getPopularMoviesUsecase,this.getTopRatedMoviesUsecase) : super(MoviesState()) {
+    on<GetNowPlayingEvent>(_getNowPlayingMovies);
+    on<GetPopularEvent>(_getPopularMovies);
+    on<GetTopRatedEvent>(_getTopRatedMovies);
+  }
+
+  FutureOr<void>  _getNowPlayingMovies( GetNowPlayingEvent event, Emitter<MoviesState> emit)
+  async{
+    
+     
+      final result = await getNowPlayingUseCase.excute();
       // print(result);
-      emit(MoviesState(nowPlayingState: RequestState.isLoaded));
       result.fold(
         (l) {
           emit(
-            MoviesState(
+            state.copyWith(
               nowPlayingState: RequestState.isError,
               nowPlayingMessage: l.errorMessage,
             ),
           );
         },
         (r) => emit(
-          MoviesState(nowPlayingState: RequestState.isLoaded, movies: r),
+          state.copyWith(
+            nowPlayingState: RequestState.isLoaded,
+            nowPlayingMovies: r,
+          ),
         ),
       );
-    });
+    }
+  
+  FutureOr<void> _getPopularMovies(GetPopularEvent event, Emitter<MoviesState> emit) async {
+    final result = await getPopularMoviesUsecase.excute();
+      result.fold((l){
+        emit(state.copyWith(
+          popularState: RequestState.isError,
+          popularMessage: l.errorMessage
+        ));
+      }, (r){
+        emit(state.copyWith(
+          popularState: RequestState.isLoaded,
+          popularMovies: r
+        ));
+      });
+  }
+
+  FutureOr<void> _getTopRatedMovies(GetTopRatedEvent event, Emitter<MoviesState> emit) async{
+          final resault = await getTopRatedMoviesUsecase.excute();
+      resault.fold((l){
+        // emit(MoviesState(
+        //   topRatedState: RequestState.isError,
+        //   topRatedMessage: l.errorMessage
+        // ));
+        emit(state.copyWith(
+          topRatedState: RequestState.isError,
+          topRatedMessage: l.errorMessage
+        ));
+      }, (r){
+        // emit(MoviesState(
+        //   topRatedState: RequestState.isLoaded,
+        //   topRatedMovies: r
+        // ));
+        emit(state.copyWith(
+          topRatedState: RequestState.isLoaded,
+          topRatedMovies: r
+        ));
+      });
   }
 }
+
+

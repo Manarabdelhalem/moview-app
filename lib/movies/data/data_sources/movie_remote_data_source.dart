@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import 'package:movie_app/core/constants/app_constants.dart';
+import 'package:movie_app/core/network/api-constance.dart';
+import 'package:movie_app/core/utils/app_constants.dart';
 import 'package:movie_app/core/error/exceptions.dart';
 import 'package:movie_app/core/error/failure.dart';
 import 'package:movie_app/core/network/error_message_model.dart';
@@ -19,7 +20,7 @@ Future<List<MovieModel>> getPopularMoviews ();
 class MovieRemoteDataSource extends BaseRemoteDataSource{
   @override
   Future<List<MovieModel>> getNowPlayingMovies ()async{
-    final response=await Dio().get("${AppConstants.baseUrl}${AppConstants.getNowPlayingPath}");
+    final response=await Dio().get("${ApiConstance.baseUrl}${ApiConstance.getNowPlayingPath}");
   // print (response.data.toString());
   if(response.statusCode==200){
         return  List.from(response.data['results']).map(
@@ -32,7 +33,7 @@ class MovieRemoteDataSource extends BaseRemoteDataSource{
 
   @override
   Future<List<MovieModel>> getPopularMoviews()async {
-   final response = await Dio().get("${AppConstants.baseUrl}${AppConstants.getPopularPath}");
+   final response = await Dio().get("${ApiConstance.baseUrl}${ApiConstance.getPopularPath}");
    if(response.statusCode==200){
     return List.from(response.data["results"]).map(
       (e)=>MovieModel.fromjson(e)).toList();
@@ -44,7 +45,7 @@ class MovieRemoteDataSource extends BaseRemoteDataSource{
 
   @override
   Future<List<MovieModel>> getTopRatedMoviews() async{
-  final response = await Dio().get("${AppConstants.baseUrl}${AppConstants.getTopRatedPath}");
+  final response = await Dio().get("${ApiConstance.baseUrl}${ApiConstance.getTopRatedPath}");
   if(response.statusCode==200){
     return List.from(response.data['results']).map(
     (e)=>MovieModel.fromjson(e)).toList();

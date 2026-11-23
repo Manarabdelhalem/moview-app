@@ -14,6 +14,6 @@ class GetPopularEvent extends MovieEvent{
 
 }
 
-class GetTopRated extends MovieEvent{
+class GetTopRatedEvent extends MovieEvent{
   
 }
