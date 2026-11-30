@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movie_app/core/usecase/base_usecase.dart';
 import 'package:movie_app/core/utils/enums.dart';
 import 'package:movie_app/movies/domain/usecases/get_now_playing_usecase.dart';
 import 'package:movie_app/movies/domain/usecases/get_popular_movies_usecase.dart';
@@ -23,7 +24,8 @@ class MoviesBloc extends Bloc<MovieEvent, MoviesState> {
   async{
     
      
-      final result = await getNowPlayingUseCase.excute();
+      final result = await getNowPlayingUseCase.call(Noparameter());
+
       // print(result);
       result.fold(
         (l) {
@@ -44,7 +46,7 @@ class MoviesBloc extends Bloc<MovieEvent, MoviesState> {
     }
   
   FutureOr<void> _getPopularMovies(GetPopularEvent event, Emitter<MoviesState> emit) async {
-    final result = await getPopularMoviesUsecase.excute();
+    final result = await getPopularMoviesUsecase.call(Noparameter());
       result.fold((l){
         emit(state.copyWith(
           popularState: RequestState.isError,
@@ -59,7 +61,7 @@ class MoviesBloc extends Bloc<MovieEvent, MoviesState> {
   }
 
   FutureOr<void> _getTopRatedMovies(GetTopRatedEvent event, Emitter<MoviesState> emit) async{
-          final resault = await getTopRatedMoviesUsecase.excute();
+          final resault = await getTopRatedMoviesUsecase.call(Noparameter());
       resault.fold((l){
         // emit(MoviesState(
         //   topRatedState: RequestState.isError,

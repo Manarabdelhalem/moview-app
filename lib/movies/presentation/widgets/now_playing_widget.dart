@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/network/api-constance.dart';
@@ -8,6 +9,7 @@ import 'package:movie_app/core/utils/dummy.dart';
 import 'package:movie_app/core/utils/enums.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_bloc.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_state.dart';
+import 'package:movie_app/movies/presentation/screens/movie_detail_screen.dart';
 
 class NowPlayingWidget extends StatelessWidget {
   const NowPlayingWidget({super.key});
@@ -33,7 +35,11 @@ class NowPlayingWidget extends StatelessWidget {
                       return GestureDetector(
                         key: const Key('openMovieMinimalDetail'),
                         onTap: () {
+                          print("navigating to detail screen");
+                          print("movie id ${item.id}");
                           /// TODO : NAVIGATE TO MOVIE DETAILS
+                                                  Navigator.push(context, MaterialPageRoute(builder: (context)=>MovieDetailScreen(id: item.id)));
+
                         },
                         child: Stack(
                           children: [

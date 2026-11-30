@@ -1,18 +1,19 @@
-import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:movie_app/core/network/api-constance.dart';
-import 'package:movie_app/core/utils/app_constants.dart';
 import 'package:movie_app/core/error/exceptions.dart';
-import 'package:movie_app/core/error/failure.dart';
 import 'package:movie_app/core/network/error_message_model.dart';
+import 'package:movie_app/movies/data/models/movie_details_model.dart';
 import 'package:movie_app/movies/data/models/movie_model.dart';
-import 'package:movie_app/movies/domain/entities/movie.dart';
-import 'package:movie_app/movies/domain/repositories/base_movie_repo.dart';
+import 'package:movie_app/movies/data/models/recommendation_model.dart';
+import 'package:movie_app/movies/domain/usecases/get_movie_details_use_case.dart';
+import 'package:movie_app/movies/domain/usecases/get_recommendation_use_case.dart';
 
 abstract class BaseRemoteDataSource {
 Future<List<MovieModel>> getNowPlayingMovies ();
 Future<List<MovieModel>> getTopRatedMoviews();
 Future<List<MovieModel>> getPopularMoviews ();
+Future<MovieDetailsModel> getMovieDetails(MovieDetailsPrameter parameter);
+Future<List<RecommendationModel>> getRecommendationMovies(RecommendationParameter parameter);
 }
 
 
@@ -44,39 +45,41 @@ class MovieRemoteDataSource extends BaseRemoteDataSource{
   }
 
   @override
-  Future<List<MovieModel>> getTopRatedMoviews() async{
-  final response = await Dio().get("${ApiConstance.baseUrl}${ApiConstance.getTopRatedPath}");
-  if(response.statusCode==200){
-    return List.from(response.data['results']).map(
-    (e)=>MovieModel.fromjson(e)).toList();
-  }
-  else{
+  Future<MovieDetailsModel> getMovieDetails(MovieDetailsPrameter parameter)async {
+   final response = await Dio().get(ApiConstance.getMovieDetailsPath(parameter.id));
+   if(response.statusCode == 200){
+    print(response.data.toString());
+     return MovieDetailsModel.fromJson(response.data);
+   }
+   else{
     throw ServerException(ErrorMessageModel.fromJson(response.data));
-  }
-  
-  }
-  
-  }
-
- 
-  
-
-  @override
-  Future<List<MovieModel>> getNowPlayingMovies() {
-    // TODO: implement getNowPlayingMovies
-    throw UnimplementedError();
+    
+   }
   }
 
   @override
-  Future<List<MovieModel>> getPopularMoviews() {
-    // TODO: implement getPopularMoviews
-    throw UnimplementedError();
+  Future<List<MovieModel>> getTopRatedMoviews() async{
+   
+   final response = await Dio().get("${ApiConstance.baseUrl}${ApiConstance.getTopRatedPath}");
+   if(response.statusCode == 200){
+     return List.from(response.data['results']).map((e)=>MovieModel.fromjson(e)).toList();
+     
+   }
+   else{
+    throw ServerException(ErrorMessageModel.fromJson(response.data));
+   }
+  }
+  Future<List<RecommendationModel>> getRecommendationMovies(RecommendationParameter parameter) async{
+    final response = await Dio().get('${ApiConstance.getRecommendationPath(parameter.id)}');
+   if(response.statusCode==200){
+    return List.from(response.data['results']).map((j)=>RecommendationModel.fromJson(j)).toList(); 
+   }
+   else{
+    throw ServerException(ErrorMessageModel.fromJson(response.data));
+   }
+
   }
 
-  @override
-  Future<List<MovieModel>> getTopRatedMoviews() {
-    // TODO: implement getTopRatedMoviews
-    throw UnimplementedError();
-  }
+}
 
 

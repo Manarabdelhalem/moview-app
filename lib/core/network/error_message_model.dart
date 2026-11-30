@@ -10,6 +10,8 @@ class ErrorMessageModel extends Equatable {
     required this.success,
   });
   factory ErrorMessageModel.fromJson(Map<String, dynamic> json) {
+    print(json["status_code"]);
+    print(json["status_message"]);
     return ErrorMessageModel(
       status_code: json["status_code"],
       status_message: json["status_message"],

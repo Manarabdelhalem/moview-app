@@ -7,6 +7,7 @@ import 'package:movie_app/core/network/api-constance.dart';
 import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_bloc.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_event.dart';
+import 'package:movie_app/movies/presentation/screens/movie_detail_screen.dart';
 import 'package:movie_app/movies/presentation/widgets/now_playing_widget.dart';
 import 'package:movie_app/movies/presentation/widgets/popular_widget.dart';
 import 'package:movie_app/movies/presentation/widgets/top_rated_widget.dart';
@@ -19,7 +20,7 @@ class MainMoviesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     print("bloc provider");
     return BlocProvider(
-      
+      lazy: false,
       create: (context) => sl<MoviesBloc>()..add(GetNowPlayingEvent())..add(GetPopularEvent())..add(GetTopRatedEvent()),
       child: Scaffold(
         body: SingleChildScrollView(

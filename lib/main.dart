@@ -10,6 +10,7 @@ import 'package:movie_app/movies/presentation/controllers/movies_state.dart';
 import 'package:movie_app/movies/presentation/screens/movies_screen.dart';
 
 void main() {
+
   ServiceLocator().init();
   runApp(
     DevicePreview(

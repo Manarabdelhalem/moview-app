@@ -10,7 +10,7 @@ const  MovieModel({
     required super.backdropPath,
     required super.genreIds,
     required super.releaseDate,
-   required super.voteAverage,
+    required super.voteAverage,
   });
 
      factory MovieModel.fromjson(Map<String,dynamic> json){
