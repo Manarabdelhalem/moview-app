@@ -1,13 +1,11 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:movie_app/core/network/api-constance.dart';
 import 'package:movie_app/core/services/service_locator.dart';
+import 'package:movie_app/core/utils/app_string.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_bloc.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_event.dart';
-import 'package:movie_app/movies/presentation/screens/movie_detail_screen.dart';
 import 'package:movie_app/movies/presentation/widgets/now_playing_widget.dart';
 import 'package:movie_app/movies/presentation/widgets/popular_widget.dart';
 import 'package:movie_app/movies/presentation/widgets/top_rated_widget.dart';
@@ -36,7 +34,7 @@ class MainMoviesScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Popular",
+                      AppString.popular,
                       style: GoogleFonts.poppins(
                         color: Colors.black,
                         fontSize: 19,
@@ -53,7 +51,7 @@ class MainMoviesScreen extends StatelessWidget {
                         child: Row(
                           children: const [
                             Text(
-                              'See More',
+                              AppString.seeMore,
                               style: TextStyle(color: Colors.black),
                             ),
                             Icon(Icons.arrow_forward_ios, size: 16.0),
@@ -72,7 +70,7 @@ class MainMoviesScreen extends StatelessWidget {
                   children: [
 
                     Text(
-                      "Top Rated",
+                      AppString.topRated,
                       style: GoogleFonts.poppins(
                         fontSize: 19,
                         fontWeight: FontWeight.w500,
@@ -88,7 +86,7 @@ class MainMoviesScreen extends StatelessWidget {
                         child: Row(
                           children: const [
                             Text(
-                              'See More',
+                             AppString.seeMore,
                               style: TextStyle(color: Colors.black),
                             ),
                             Icon(Icons.arrow_forward_ios, size: 16.0),
