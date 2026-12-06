@@ -11,7 +11,7 @@ import 'package:movie_app/movies/domain/usecases/get_recommendation_use_case.dar
 
 class MovieRepository extends BaseMovieRepo {
   final BaseRemoteDataSource baseRemoteDataSource;
-  MovieRemoteDataSource movieRemoteDataSource=MovieRemoteDataSource();
+ // MovieRemoteDataSource movieRemoteDataSource=MovieRemoteDataSource();
      MovieRepository(this.baseRemoteDataSource);
   @override
   Future<Either<Failure,List<Movie>>> getNowPlay()async {

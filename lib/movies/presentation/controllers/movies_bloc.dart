@@ -24,7 +24,7 @@ class MoviesBloc extends Bloc<MovieEvent, MoviesState> {
   async{
     
      
-      final result = await getNowPlayingUseCase.call(Noparameter());
+      final result = await getNowPlayingUseCase(Noparameter());
 
       // print(result);
       result.fold(
@@ -46,7 +46,7 @@ class MoviesBloc extends Bloc<MovieEvent, MoviesState> {
     }
   
   FutureOr<void> _getPopularMovies(GetPopularEvent event, Emitter<MoviesState> emit) async {
-    final result = await getPopularMoviesUsecase.call(Noparameter());
+    final result = await getPopularMoviesUsecase(Noparameter());
       result.fold((l){
         emit(state.copyWith(
           popularState: RequestState.isError,
@@ -61,7 +61,7 @@ class MoviesBloc extends Bloc<MovieEvent, MoviesState> {
   }
 
   FutureOr<void> _getTopRatedMovies(GetTopRatedEvent event, Emitter<MoviesState> emit) async{
-          final resault = await getTopRatedMoviesUsecase.call(Noparameter());
+          final resault = await getTopRatedMoviesUsecase(Noparameter());
       resault.fold((l){
         // emit(MoviesState(
         //   topRatedState: RequestState.isError,

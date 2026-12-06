@@ -9,11 +9,19 @@ import 'package:movie_app/movies/domain/usecases/get_recommendation_use_case.dar
 import 'package:movie_app/movies/domain/usecases/get_top_rated_use_case.dart';
 import 'package:movie_app/movies/presentation/controllers/movie_details_bloc.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_bloc.dart';
+import 'package:movie_app/tv/data/data_sources/tv_remote_data_source.dart';
+import 'package:movie_app/tv/data/repositories/tv_repository.dart';
+import 'package:movie_app/tv/domain/repositories/base_tv_repository.dart';
+import 'package:movie_app/tv/domain/usecases/get_on_air_use_case.dart';
+import 'package:movie_app/tv/domain/usecases/get_popular_tv_use_case.dart';
+import 'package:movie_app/tv/domain/usecases/get_top_rated_tv_use_case.dart';
+import 'package:movie_app/tv/presentation/controllers/tv_bloc.dart';
 
 final sl = GetIt.instance;
 class ServiceLocator {
   void init (){
     //Use Cases
+    //Movies
     sl.registerLazySingleton(
       () => GetNowPlayingUsecase(sl())
     );
@@ -23,18 +31,35 @@ class ServiceLocator {
       ()=>GetTopRatedUseCase(sl()));
     sl.registerLazySingleton(()=>GetMovieDetailsUseCase(sl()));
     sl.registerLazySingleton(()=>GetRecommendationUseCase(sl()));
+    //TV
+    sl.registerLazySingleton(()=>GetOnAirUseCase(sl()));
+    sl.registerLazySingleton(()=>GetPopularTvUseCase(sl()));
+    sl.registerLazySingleton(()=>GetTopRatedTvUseCase(sl()));
 
     //Repository
+    //Movies
     sl.registerLazySingleton<BaseMovieRepo>(
       ()=>MovieRepository(sl())
     );
+    //TV
+    sl.registerLazySingleton<BaseTvRepository>(
+      ()=>TvRepository(sl())
+    );
     //Data Source
+    //Movies
     sl.registerLazySingleton<BaseRemoteDataSource>(
       ()=>MovieRemoteDataSource()
       );
+    //TV
+    sl.registerLazySingleton<BaseRemoteTvDataSource>(
+      ()=>TvRemoteDataSource()
+      );
       //Bloc
+      //Movies
       sl.registerFactory(()=>MoviesBloc(sl(),sl(),sl()));
       sl.registerFactory(()=>MovieDetailsBloc(sl(),sl()));
+      //TV
+      sl.registerFactory(()=>TvBloc(sl(),sl(),sl()));
   }
 
 }

@@ -9,7 +9,6 @@ import 'package:movie_app/movies/presentation/controllers/movies_event.dart';
 import 'package:movie_app/movies/presentation/widgets/now_playing_widget.dart';
 import 'package:movie_app/movies/presentation/widgets/popular_widget.dart';
 import 'package:movie_app/movies/presentation/widgets/top_rated_widget.dart';
-import 'package:shimmer/shimmer.dart';
 
 class MainMoviesScreen extends StatelessWidget {
   const MainMoviesScreen({Key? key}) : super(key: key);
@@ -106,3 +105,5 @@ class MainMoviesScreen extends StatelessWidget {
     );
   }
 }
+
+

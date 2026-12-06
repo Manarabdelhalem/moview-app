@@ -6,6 +6,7 @@ import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/core/utils/app_string.dart';
 
 import 'package:movie_app/movies/presentation/screens/movies_screen.dart';
+import 'package:movie_app/tv/presentation/screens/tv_screen.dart';
 
 void main()async {
    WidgetsFlutterBinding.ensureInitialized();
@@ -30,8 +31,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: AppString.appName,
       theme: getThemeDataLight(),
-     // home: MovieScreen()
-     home: const MainMoviesScreen(),
+     
+   //  home: const MainMoviesScreen(),
+   home: TvScreen(),
     );
   }
 }

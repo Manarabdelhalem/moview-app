@@ -16,7 +16,8 @@ class MovieDetailsBloc extends Bloc<MovieDetailsEvent,MovieDetailsState> {
   final GetMovieDetailsUseCase getMovieDetailsUsecase;
   final GetRecommendationUseCase getRecommendationUsecase;
     FutureOr<void> _getDetailsMovie( GetMovieDetailsEvent event, Emitter<MovieDetailsState> emit)  async{
- final result =  await getMovieDetailsUsecase.call(MovieDetailsPrameter(event.id));
+//  final result =  await getMovieDetailsUsecase.call(MovieDetailsPrameter(event.id));
+    final result = await getMovieDetailsUsecase(MovieDetailsPrameter(event.id));
  result.fold((l){
  emit(state.copyWith(
   movieDetailsErrorMessage: l.errorMessage,
@@ -31,7 +32,7 @@ class MovieDetailsBloc extends Bloc<MovieDetailsEvent,MovieDetailsState> {
 }
   
   FutureOr<void> _getRecommendationMovies(GetMovieRecommendationEvent event, Emitter<MovieDetailsState> emit)async {
-    final result = await getRecommendationUsecase.call(RecommendationParameter(event.id));
+    final result = await getRecommendationUsecase(RecommendationParameter(event.id));
     result.fold((l){
       emit(state.copyWith(
         recommendationMoviesErrorMessage: l.errorMessage,
