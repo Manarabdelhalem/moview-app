@@ -1,9 +1,6 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/services/service_locator.dart';
-import 'package:movie_app/core/utils/dummy.dart';
-import 'package:movie_app/movies/domain/entities/movie_details.dart';
 import 'package:movie_app/tv/presentation/controllers/tv_bloc.dart';
 import 'package:movie_app/tv/presentation/controllers/tv_event.dart';
 import 'package:movie_app/tv/presentation/widgets/on_air_widget.dart';
@@ -42,7 +39,7 @@ class TvScreen extends StatelessWidget {
                             'See More',
                             style: TextStyle(color: Colors.black),
                           ),
-                          Icon(Icons.arrow_forward_ios, color: Colors.black),
+                          Icon(Icons.arrow_forward_ios, color: Colors.black, size: 16.0),
                         ],
                       ),
                     ),
@@ -66,7 +63,7 @@ class TvScreen extends StatelessWidget {
                             'See More',
                             style: TextStyle(color: Colors.black),
                           ),
-                          Icon(Icons.arrow_forward_ios, color: Colors.black),
+                          Icon(Icons.arrow_forward_ios, color: Colors.black, size: 16.0),
                         ],
                       ),
                     ),
