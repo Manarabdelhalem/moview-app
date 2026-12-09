@@ -21,29 +21,28 @@ class TvScreen extends StatelessWidget {
         ..add(GetPopularTvEvent())
         ..add(GetTopRatedTvEvent()),
 
-      child: Scaffold(
-        backgroundColor: Colors.grey[850],
-        body: SingleChildScrollView(
+      child: 
+ SingleChildScrollView(
           child: Column(
             children: [
               OnAirWidget(),
           Container(
-                color: Colors.grey[850],
+               color: Colors.white.withOpacity(0.5),
                 margin: const EdgeInsets.fromLTRB(16.0, 24.0, 16.0, 8.0),
 
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Popular', style: TextStyle(color: Colors.white)),
+                    Text('Popular', style: TextStyle(color: Colors.black)),
                     InkWell(
                       onTap: () {},
                       child: Row(
                         children: [
                           Text(
                             'See More',
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: Colors.black),
                           ),
-                          Icon(Icons.arrow_forward_ios, color: Colors.white),
+                          Icon(Icons.arrow_forward_ios, color: Colors.black),
                         ],
                       ),
                     ),
@@ -52,22 +51,22 @@ class TvScreen extends StatelessWidget {
               ),
               PopularWidget(),
               Container(
-                color: Colors.grey[850],
+                color: Colors.white.withOpacity(0.5),
                 margin: const EdgeInsets.fromLTRB(16.0, 24.0, 16.0, 8.0),
 
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Top Rated', style: TextStyle(color: Colors.white)),
+                    Text('Top Rated', style: TextStyle(color: Colors.black)),
                     InkWell(
                       onTap: () {},
                       child: Row(
                         children: [
                           Text(
                             'See More',
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: Colors.black),
                           ),
-                          Icon(Icons.arrow_forward_ios, color: Colors.white),
+                          Icon(Icons.arrow_forward_ios, color: Colors.black),
                         ],
                       ),
                     ),
@@ -78,7 +77,7 @@ class TvScreen extends StatelessWidget {
             ],
           ),
         ),
-      ),
+    
     );
   }
 }

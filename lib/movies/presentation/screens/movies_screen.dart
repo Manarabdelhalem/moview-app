@@ -19,8 +19,7 @@ class MainMoviesScreen extends StatelessWidget {
     return BlocProvider(
       lazy: false,
       create: (context) => sl<MoviesBloc>()..add(GetNowPlayingEvent())..add(GetPopularEvent())..add(GetTopRatedEvent()),
-      child: Scaffold(
-        body: SingleChildScrollView(
+      child:SingleChildScrollView(
           key: const Key('movieScrollView'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,7 +100,7 @@ class MainMoviesScreen extends StatelessWidget {
             ],
           ),
         ),
-      ),
+
     );
   }
 }

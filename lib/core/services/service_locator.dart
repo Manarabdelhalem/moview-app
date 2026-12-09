@@ -9,6 +9,7 @@ import 'package:movie_app/movies/domain/usecases/get_recommendation_use_case.dar
 import 'package:movie_app/movies/domain/usecases/get_top_rated_use_case.dart';
 import 'package:movie_app/movies/presentation/controllers/movie_details_bloc.dart';
 import 'package:movie_app/movies/presentation/controllers/movies_bloc.dart';
+import 'package:movie_app/navigation/presentation/controller/navigation_bloc.dart';
 import 'package:movie_app/tv/data/data_sources/tv_remote_data_source.dart';
 import 'package:movie_app/tv/data/repositories/tv_repository.dart';
 import 'package:movie_app/tv/domain/repositories/base_tv_repository.dart';
@@ -35,7 +36,7 @@ class ServiceLocator {
     sl.registerLazySingleton(()=>GetOnAirUseCase(sl()));
     sl.registerLazySingleton(()=>GetPopularTvUseCase(sl()));
     sl.registerLazySingleton(()=>GetTopRatedTvUseCase(sl()));
-
+    
     //Repository
     //Movies
     sl.registerLazySingleton<BaseMovieRepo>(
@@ -60,6 +61,8 @@ class ServiceLocator {
       sl.registerFactory(()=>MovieDetailsBloc(sl(),sl()));
       //TV
       sl.registerFactory(()=>TvBloc(sl(),sl(),sl()));
+      //Nav
+      sl.registerFactory(()=>NavigationBloc());
   }
 
 }

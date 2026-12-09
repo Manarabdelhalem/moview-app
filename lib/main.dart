@@ -6,6 +6,8 @@ import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/core/utils/app_string.dart';
 
 import 'package:movie_app/movies/presentation/screens/movies_screen.dart';
+import 'package:movie_app/navigation/presentation/screeen/main_screen.dart';
+import 'package:movie_app/navigation/presentation/widget/main_view.dart';
 import 'package:movie_app/tv/presentation/screens/tv_screen.dart';
 
 void main()async {
@@ -31,9 +33,25 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: AppString.appName,
       theme: getThemeDataLight(),
-     
-   //  home: const MainMoviesScreen(),
-   home: TvScreen(),
+   
+  home: MainScreen(),
+
+    );
+  }
+}
+
+class MyWidget extends StatelessWidget {
+  const MyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Text(
+          'Hello, World!',
+          style: TextStyle(fontSize: 24),
+        ),
+      ),
     );
   }
 }
