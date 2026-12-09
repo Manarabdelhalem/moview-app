@@ -10,6 +10,8 @@ This project was developed primarily to practice and apply **Clean Architecture*
 |:---:|:---:|:---:|
 | ![Movies Screen](screenshots/movies.png) | ![TV Shows Screen](screenshots/tv_shows.png) | ![Movie Details Screen](screenshots/movie_details.png) |
 
+## Demo 
+[the video](https://github.com/user-attachments/assets/16b019ec-daf6-457d-833a-1d687cb6452e)
 ## ✨ Features
 
 - **Movies:** Browse Now Playing, Popular, and Top-Rated movies.
